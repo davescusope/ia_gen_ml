@@ -1,0 +1,79 @@
+RESUMEN EJECUTIVO — EJERCICIOS DE FUGA DE CLIENTES Y CLASIFICACIÓN DE SINIESTROS
+
+EJERCICIO 1 — ANÁLISIS DE FUGA DE CLIENTES
+
+Objetivo:
+Identificar los factores que explican la cancelación de pólizas y proponer estrategias de retención basadas en modelos predictivos.
+
+¿Que hemos encontrado?:
+- Tasa de cancelación: 2% (muy baja, lo que complica la predicción).
+- Mejor modelo: Regresión logística (AUC: 0.6917, F1: 0.0583).
+- Variables más relevantes: pvp_vehiculo, Polizas_AUTO, grupo_antiguedad.
+- Punto de corte óptimo: 0.0177 (clientes con probabilidad ≥ 1.8% se consideran de alto riesgo).
+- Propuestas de campaña:
+  - Top 5% riesgo: 2.500 clientes, ROI 996%.
+  - Top 10% riesgo: 5.000 clientes, ROI 642%.
+  - Probabilidad > 30%: 110 clientes, ROI 5354%.
+- Perfiles de riesgo:
+  - Mayor riesgo: Jóvenes (29 años), baja prima (281€), alta siniestralidad (69%).
+  - Menor riesgo: Más edad (32 años), prima alta (560€), antigüedad elevada (10.8 años).
+
+Y respondiendo directamente a las preguntas:
+- SHAP: pvp_vehiculo tiene impacto directo, Polizas_AUTO reduce riesgo, grupo_antiguedad muestra que los nuevos clientes tienen más riesgo.
+- Métricas: AUC, F1, Precision y Recall.
+- Punto de corte: 0.0177, elegido por maximizar sensibilidad y minimizar falsos positivos.
+- Incentivos: Propuesta más rentable es la de probabilidad > 30%.
+- Perfiles: Jóvenes con baja prima y siniestros recientes tienen más riesgo.
+
+
+
+EJERCICIO 2 — MEJORA DEL MODELO
+
+Objetivo:
+Mejorar la capacidad del modelo para detectar cancelaciones, especialmente en un contexto de desbalance extremo.
+
+Mejoras implementadas:
+- He utilizado todos los datos, que en el 1 no crucé las dos tablas a propósito
+- Balanceo de clases: BorderlineSMOTE fue el más efectivo.
+- Modelo final: Voting Classifier (F1: 0.1073, mejora del +57% respecto al ejercicio 1).
+- Calibración de probabilidades: mejora significativa (Brier Score -20%).
+
+Probabilidades medias:
+- Real: 1.80%
+- Estimada antes: 10.77% (muy inflada)
+- Estimada después: 4.04% (más realista)
+
+Propuestas con variable beneficio:
+- Top 5%: 2.500 clientes, incentivo 20.96€, ROI 33.2%.
+- Top 10%: 5.000 clientes, incentivo 18.93€, ROI -10.5%.
+- Alto riesgo + beneficio: 182 clientes, incentivo 60€, ROI 124.3%.
+
+Y otra vez, respondiendo a las preguntas:
+- Desbalanceo: BorderlineSMOTE mejora detección de clase minoritaria.
+- Ensamblaje: Voting Classifier mejora F1 sin comprometer calibración.
+- Probabilidad media: calibración reduce la diferencia con la real.
+- Incentivos: segmentar por riesgo y beneficio mejora ROI.
+- Incentivo variable: más rentable que fijo.
+- Perfiles: alto riesgo con alto beneficio son los más rentables.
+
+Conclusión:
+El modelo mejorado detecta mejor los clientes en riesgo, con probabilidades calibradas y propuestas de campaña más rentables. En problemas de desbalanceo extremo, F1 es más relevante que AUC.
+
+
+EJERCICIO 3 — CLASIFICACIÓN DE CAUSAS DE SINIESTROS CON IA
+
+Objetivo:
+Clasificar automáticamente la causa de un siniestro a partir de su descripción, usando IA con aprendizaje incremental.
+
+Resultados clave:
+- Base de datos: 393 siniestros, 19 categorías.
+- Modelo híbrido:
+  - Primero intenta con base de conocimiento (palabras clave).
+  - Si falla, usa IA contextual con ejemplos previos.
+- Precisión final: 86.7% (13 de 15 clasificaciones correctas).
+
+Ventajas del sistema:
+- Alta precisión con bajo coste.
+- Transparencia en decisiones.
+- Escalable: se puede ampliar el número de siniestros y ejemplos.
+

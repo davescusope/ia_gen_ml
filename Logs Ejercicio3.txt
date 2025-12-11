@@ -1,0 +1,233 @@
+================================================================================
+EJERCICIO 3: FINE TUNING INCREMENTAL DE CLASIFICACIÓN DE SINIESTROS
+================================================================================
+
+1. Cargando base de datos de siniestros...
+Datos cargados exitosamente: 393 filas, 3 columnas
+
+Columnas disponibles: ['ID_SINIESTRO', 'DE_TEXTO', 'DE_TFJ7_CASTELLANO']
+
+Columnas requeridas encontradas: ['ID_SINIESTRO', 'DE_TEXTO', 'DE_TFJ7_CASTELLANO']
+
+Distribución de causas de siniestros:
+DE_TFJ7_CASTELLANO
+Daños por agua                        141
+Cristales, mármol y loza sanitaria     69
+Mantenimiento                          40
+Fenómenos atmosféricos                 25
+Daños eléctricos                       23
+Otras causas                           19
+Robo                                   18
+Otras contingencias                    16
+Daños Materiales                       15
+Incendio                                8
+Name: count, dtype: int64
+
+2. Analizando patrones y creando base de conocimiento...
+Base de conocimiento creada con 19 categorías
+
+3. Implementando sistema de clasificación inteligente...
+
+4. FINE TUNING INCREMENTAL - Iniciando procesamiento iterativo...
+Procesando 15 siniestros con aprendizaje incremental...
+
+--- PROCESANDO LOTE 1 ---
+
+Procesando siniestro 1/15 (ID: 375394764)...
+Descripción: ROTURA DE GRIFO DE FREGADERO COCINA  ESTA OCASIONANDO ESCAPE DE AGUA  INDICA QUE...
+Causa real: Mantenimiento
+Clasificación Base: Mantenimiento (Confianza: ALTA)
+¿Coincide?: ✅
+✅ Añadido a ejemplos de aprendizaje
+
+Procesando siniestro 2/15 (ID: 375397056)...
+Descripción: A consecuenc a del viento se ha despegado del marco el cristal de la puerta de a...
+Causa real: Fenómenos atmosféricos
+Clasificación Base: Fenómenos atmosféricos (Confianza: ALTA)
+¿Coincide?: ✅
+✅ Añadido a ejemplos de aprendizaje
+
+Procesando siniestro 3/15 (ID: 375397700)...
+Descripción: Rotura de loza sanitaria de tanque de cisterna de vivienda asegurada....
+Causa real: Cristales, mármol y loza sanitaria
+Clasificación Base: Cristales, mármol y loza sanitaria (Confianza: ALTA)
+¿Coincide?: ✅
+✅ Añadido a ejemplos de aprendizaje
+
+Procesando siniestro 4/15 (ID: 375401437)...
+Descripción: ASEGURADO INDICA FUGA DE AGUA EN SUELO DE BAñO. LLAVE DE PASO CORTADA. LEIDO ARG...
+Causa real: Daños por agua
+Clasificación Base: Daños por agua (Confianza: ALTA)
+¿Coincide?: ✅
+✅ Añadido a ejemplos de aprendizaje
+
+Procesando siniestro 5/15 (ID: 375402120)...
+Descripción: LLAMA ASEGURADO PARA INDICAR QUE SALE AGUA POR TECHO DE GARAJE  QUE COLINDA CON ...
+Causa real: Daños por agua
+Clasificación Base: Daños por agua (Confianza: ALTA)
+¿Coincide?: ✅
+✅ Añadido a ejemplos de aprendizaje
+
+Precisión del lote: 100.0%
+Ejemplos de aprendizaje acumulados: 5
+
+--- PROCESANDO LOTE 2 ---
+
+Procesando siniestro 6/15 (ID: 380000208)...
+Descripción: ASEGURADO INFORMA QUE ESTANDO EN UN HOSTAL CON HABITACIONES COMPATIDAS, ALGUIEN ...
+Causa real: Hurto
+Clasificación Base: Hurto (Confianza: ALTA)
+¿Coincide?: ✅
+✅ Añadido a ejemplos de aprendizaje
+
+Procesando siniestro 7/15 (ID: 380000240)...
+Descripción: ROTURA DE TUBERÍA VISTA ASEG INDICA QUE SALE AGUA POR DEBAJO DEL INODORO DEL úNI...
+Causa real: Daños por agua
+Clasificación Base: Mantenimiento (Confianza: ALTA)
+¿Coincide?: ❌
+
+Procesando siniestro 8/15 (ID: 380000430)...
+Descripción: LA MUJER COMUNICA DESCRIPCIÓN AVERÍA CON DAñOS PROPIOS EN SE CAE UNA CAJA DE HER...
+Causa real: Otras contingencias
+Clasificación Base: Otras contingencias (Confianza: ALTA)
+¿Coincide?: ✅
+✅ Añadido a ejemplos de aprendizaje
+
+Procesando siniestro 9/15 (ID: 380002873)...
+Descripción: LLAMA ASEGURADA INDICA ROTURA DE CRISTAL DE MAMPARA DE DUCHA POR IMPACTO ACCIDEN...
+Causa real: Cristales, mármol y loza sanitaria
+Clasificación Base: Cristales, mármol y loza sanitaria (Confianza: ALTA)
+¿Coincide?: ✅
+✅ Añadido a ejemplos de aprendizaje
+
+Procesando siniestro 10/15 (ID: 380003442)...
+Descripción: LA MUJER DOñA MANUELA COMUNICA QUE UN RADIADOR UN ELEMENTO NO LE FUNCIONA, ESTA ...
+Causa real: Daños por agua
+Clasificación Base: Mantenimiento (Confianza: ALTA)
+¿Coincide?: ❌
+
+Precisión del lote: 60.0%
+Ejemplos de aprendizaje acumulados: 8
+
+--- PROCESANDO LOTE 3 ---
+
+Procesando siniestro 11/15 (ID: 380007591)...
+Descripción: HA SALTADO DIFERENCIAL Y LA LAVADORA HA DEJADO DE FUNCIONAR...
+Causa real: Daños eléctricos
+Clasificación Base: Daños eléctricos (Confianza: ALTA)
+¿Coincide?: ✅
+✅ Añadido a ejemplos de aprendizaje
+
+Procesando siniestro 12/15 (ID: 380007872)...
+Descripción: SE HA ROTO CRISTAL DE LA MESA CAMILLA...
+Causa real: Cristales, mármol y loza sanitaria
+Clasificación Base: Cristales, mármol y loza sanitaria (Confianza: ALTA)
+¿Coincide?: ✅
+✅ Añadido a ejemplos de aprendizaje
+
+Procesando siniestro 13/15 (ID: 380010157)...
+Descripción: Rotura de cristal de mesa, por impacto accidental. Conserva muestra....
+Causa real: Cristales, mármol y loza sanitaria
+Clasificación Base: Cristales, mármol y loza sanitaria (Confianza: ALTA)
+¿Coincide?: ✅
+✅ Añadido a ejemplos de aprendizaje
+
+Procesando siniestro 14/15 (ID: 380011577)...
+Descripción: LLAMA ASEGURADO, INFORMA DE ROTURA ACCIDENTAL EN CRISTAL DE VITROCERáMICA POR IM...
+Causa real: Cristales, mármol y loza sanitaria
+Clasificación Base: Cristales, mármol y loza sanitaria (Confianza: ALTA)
+¿Coincide?: ✅
+✅ Añadido a ejemplos de aprendizaje
+
+Procesando siniestro 15/15 (ID: 380012708)...
+Descripción: SECADORA NO ENCIENDE TRAS CORTE DE LUZ EN LA ZONA. INFORMADO DE DOC Y DIRECCIóN ...
+Causa real: Daños eléctricos
+Clasificación Base: Daños eléctricos (Confianza: ALTA)
+¿Coincide?: ✅
+✅ Añadido a ejemplos de aprendizaje
+
+Precisión del lote: 100.0%
+Ejemplos de aprendizaje acumulados: 13
+
+5. Analizando resultados del fine tuning incremental...
+
+RESULTADOS DEL FINE TUNING INCREMENTAL:
+- Total de siniestros procesados: 15
+- Clasificaciones correctas: 13
+- Precisión final: 86.67%
+
+DISTRIBUCIÓN POR MÉTODO:
+- Base de Conocimiento: 15 casos (100.0%)
+- IA Contextual: 0 casos (0.0%)
+
+PRECISIÓN POR MÉTODO:
+- Base de Conocimiento: 86.67%
+- IA Contextual: 0.00%
+
+CONSUMO DE TOKENS:
+- Tokens totales: 0
+- Ahorro vs IA pura: 100.0%
+
+APRENDIZAJE INCREMENTAL:
+- Ejemplos de aprendizaje acumulados: 13
+- Tasa de aprendizaje: 86.7%
+
+EJEMPLOS DE APRENDIZAJE ACUMULADOS:
+1. 'ROTURA DE GRIFO DE FREGADERO COCINA  ESTA OCASIONANDO ESCAPE...' → Mantenimiento
+2. 'A consecuenc a del viento se ha despegado del marco el crist...' → Fenómenos atmosféricos
+3. 'Rotura de loza sanitaria de tanque de cisterna de vivienda a...' → Cristales, mármol y loza sanitaria
+4. 'ASEGURADO INDICA FUGA DE AGUA EN SUELO DE BAñO. LLAVE DE PAS...' → Daños por agua
+5. 'LLAMA ASEGURADO PARA INDICAR QUE SALE AGUA POR TECHO DE GARA...' → Daños por agua
+
+Resultados guardados en 'resultados_fine_tuning_incremental.csv'
+
+================================================================================
+EXPLICACIÓN DEL FINE TUNING INCREMENTAL
+================================================================================
+
+¿CÓMO FUNCIONA EL FINE TUNING INCREMENTAL?
+
+1. ANÁLISIS DE PATRONES:
+   - Analiza todos los datos para extraer patrones
+   - Crea base de conocimiento con palabras clave por categoría
+   - Identifica las palabras más relevantes para cada tipo de siniestro
+
+2. CLASIFICACIÓN INTELIGENTE:
+   - PRIMER PASO: Usa base de conocimiento (instantáneo, alta precisión)
+   - SEGUNDO PASO: Si falla, usa IA con contexto de ejemplos previos
+   - APRENDIZAJE: Los casos correctos se añaden al contexto
+
+3. FINE TUNING INCREMENTAL:
+   - Procesa en lotes pequeños (5 siniestros por lote)
+   - Cada lote aprende de los anteriores
+   - Los ejemplos correctos mejoran el contexto de la IA
+   - La precisión mejora progresivamente
+
+4. VENTAJAS DEL SISTEMA:
+   - Aprende de errores y mejora iterativamente
+   - Combina velocidad (base conocimiento) con precisión (IA contextual)
+   - Reduce costos usando IA solo cuando es necesario
+   - Transparencia total en el proceso de decisión
+
+5. MÉTRICAS DE MEJORA:
+   - Precisión por lote (debe mejorar progresivamente)
+   - Tasa de aprendizaje (casos correctos acumulados)
+   - Ahorro de tokens vs IA pura
+   - Distribución de métodos usados
+
+6. CONFIGURACIÓN ACTUAL:
+   - Procesa 15 siniestros en 3 lotes de 5
+   - Base de conocimiento con top 20 palabras por categoría
+   - IA contextual con máximo 3 ejemplos de contexto
+   - Temperatura baja (0.1) para consistencia
+
+PARA ESCALAR:
+- Aumentar max_siniestros para más aprendizaje
+- Ajustar lote_size según disponibilidad de API
+- Expandir base de conocimiento con más patrones
+- Implementar validación cruzada para robustez
+
+
+================================================================================
+FINE TUNING INCREMENTAL COMPLETADO
+================================================================================

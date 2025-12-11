@@ -1,0 +1,113 @@
+================================================================================
+EJERCICIO 1: ANALISIS DE FUGA DE CLIENTES - SEGUROS DE AUTOS
+================================================================================
+1. Cargando y explorando los datos...
+Datos principales cargados: 50000 filas, 21 columnas
+Datos sociodemográficos cargados: 297 filas, 400 columnas
+Información del dataset:
+- Variables: 21
+- Observaciones: 50,000
+- Variable objetivo 'anula': 1001 anulaciones (2.00%)
+2. Realizando análisis exploratorio...
+Variables con valores faltantes: 9
+Variables numéricas: 13
+Variables categóricas: 8
+3. Limpiando y preparando los datos...
+Columna VC eliminada (completamente vacía)
+Detectadas 450 edades erróneas (mayores a 100 años)
+Edades erróneas corregidas con la mediana: 29.9 años
+Valores faltantes después de la limpieza: 0
+4. Creando variables derivadas...
+Variables derivadas creadas exitosamente
+5. Analizando correlaciones y factores de riesgo...
+Top 5 variables más correlacionadas:
+pvp_vehiculo              0.171744
+Polizas_AUTO              0.040136
+prima                     0.017127
+antig_cliente             0.016096
+siniestros_ultimo_anyo    0.010310
+Name: anula, dtype: float64
+6. Preparando datos para modelización...
+Variables predictoras: 24
+Observaciones finales: 50000
+Distribución de clases: {0: np.int64(48999), 1: np.int64(1001)}
+Conjunto de entrenamiento: (40000, 24)
+Conjunto de prueba: (10000, 24)
+7. Aplicando escalado de variables...
+Escalado aplicado exitosamente
+8. Entrenando y evaluando modelos...
+Entrenando Logistic Regression...
+  AUC: 0.6917, F1: 0.0583
+Entrenando Random Forest...
+  AUC: 0.5981, F1: 0.0293
+Entrenando Gradient Boosting...
+  AUC: 0.6841, F1: 0.0699
+Entrenando SVM...
+  AUC: 0.5410, F1: 0.0566
+Entrenando Naive Bayes...
+  AUC: 0.5520, F1: 0.0354
+Mejor modelo: Logistic Regression (AUC: 0.6917)
+9. Analizando importancia de características...
+Top 5 características más importantes según Logistic Regression (coeficientes):
+  1. pvp_vehiculo: 0.6769
+  2. Polizas_AUTO: 0.4095
+  3. grupo_antiguedad: 0.2434
+  4. grupo_prima: 0.1979
+  5. antig_cliente: 0.1182
+10. Calculando punto de corte óptimo...
+Punto de corte óptimo: 0.0177
+Clientes con probabilidad >= 1.8% se consideran de alto riesgo
+Rendimiento: Precision=0.038, Recall=0.580, F1=0.072
+11. Analizando rentabilidad de campañas...
+Clientes de alto riesgo identificados: 15637
+Porcentaje de clientes de alto riesgo: 31.27%
+Propuestas de campaña:
+Propuesta 1 - Top 5% (muy alto riesgo):
+- Clientes objetivo: 2500
+- Gasto en incentivos: 125,000 euros
+- Tasa de anulacion esperada: 10.96%
+Propuesta 2 - Top 10% (alto riesgo):
+- Clientes objetivo: 5000
+- Gasto en incentivos: 250,000 euros
+- Tasa de anulacion esperada: 7.42%
+Propuesta 3 - Probabilidad > 30%:
+- Clientes objetivo: 110
+- Gasto en incentivos: 5,500 euros
+- Tasa de anulacion esperada: 54.55%
+12. Analizando perfiles de riesgo...
+Perfil de mayor riesgo (Top 1% - n=500):
+- Edad promedio: 29.1 años
+- Prima promedio: 281.15 euros
+- Antigüedad promedio: 6.3 años
+- Tasa de siniestros: 69.2%
+- Probabilidad promedio: 0.246
+Perfil de menor riesgo (Bottom 1% - n=500):
+- Edad promedio: 32.1 años
+- Prima promedio: 560.52 euros
+- Antigüedad promedio: 10.8 años
+- Tasa de siniestros: 55.6%
+- Probabilidad promedio: 0.002
+Comparación estadística:
+- Diferencia en edad: 3.0 años
+- Diferencia en prima: 279.37 euros
+- Diferencia en antigüedad: 4.5 años
+- Diferencia en tasa siniestros: 13.6%
+13. Calculando rentabilidad detallada...
+Propuesta 1 (Top 5%):
+  - Inversión: 125,000€
+  - Clientes retenidos estimados: 274
+  - Ahorro estimado: 1,370,000€
+  - ROI: 996.0%
+Propuesta 2 (Top 10%):
+  - Inversión: 250,000€
+  - Clientes retenidos estimados: 371
+  - Ahorro estimado: 1,855,000€
+  - ROI: 642.0%
+Propuesta 3 (Probabilidad > 30%):
+  - Inversión: 5,500€
+  - Clientes retenidos estimados: 60
+  - Ahorro estimado: 300,000€
+  - ROI: 5354.5%
+================================================================================
+ANÁLISIS COMPLETADO EXITOSAMENTE
+================================================================================
